@@ -1,7 +1,7 @@
 import sqlite3 as sql
 from Curso.DB.Administrador import Administrador
 
-DB_PATH = "C:/Users/yaelr/OneDrive/Documentos/Yael UACM/10° Semestre/Curso/Curso/DB/repositorio.db"
+DB_PATH = "C:/Users/yaelr/OneDrive/Documentos/Proyectos/RepositorioMaterialEstudio/Curso/DB/repositorio.db"
 
 class RegistroAdministrador():
 	def __init__(self, db_path=DB_PATH):

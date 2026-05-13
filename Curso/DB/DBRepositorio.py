@@ -2,7 +2,7 @@ import sqlite3 as sql
 
 
 
-DB_PATH = "C:/Users/yaelr/OneDrive/Documentos/Yael UACM/10° Semestre/Curso/Curso/DB/repositorio.db"
+DB_PATH = "C:/Users/yaelr/OneDrive/Documentos/Proyectos/RepositorioMaterialEstudio/Curso/DB/repositorio.db"
 
 def createDB():
     conn = sql.connect(DB_PATH)
