@@ -1,4 +1,5 @@
 import reflex as rx
+import os
 from pathlib import Path
 from Curso.DB.CarreraState import CarreraState
 from Curso.DB.DBRepositorio import insertRowMateriales
@@ -7,6 +8,7 @@ from Curso.DB.MateriaState import MateriaState
 UPLOAD_FOLDER = Path("assets/uploads")
 UPLOAD_FOLDER.mkdir(exist_ok=True)
 
+TIPOS_PERMITIDOS = ['.pdf', '.doc', '.docx', '.ppt', '.pptx', '.zip', '.rar', '.py', '.md']
 
 class MaterialesState(rx.State):
     nombre: str = ""
@@ -33,7 +35,30 @@ class MaterialesState(rx.State):
         self.clave_materia = clave_materia
 
     async def handle_upload(self, files: list[rx.UploadFile]):
+        #Campos obligatorios
+        if not self.nombre or not self.nombre.strip():
+            self.mensaje = "Error: El campo 'Nombre' es obligatorio"
+            return
+        if not self.ciclo or not self.ciclo.strip():
+            self.mensaje = "Error: El campo 'Ciclo' es obligatorio"
+            return
+        if not self.turno or not self.turno.strip():
+            self.mensaje = "Error: El campo 'Turno' es obligatorio"
+            return
+        if not self.tipo or not self.tipo.strip():
+            self.mensaje = "Error: El campo 'Tipo' es obligatorio"
+            return
+        if not self.clave_materia or not self.clave_materia.strip():
+            self.mensaje = "Error: El campo 'Clave de materia' es obligatorio"
+            return
+
         for file in files:
+            #Tipo de archivo permitido
+            extension = os.path.splitext(file.name)[1].lower()
+            if extension not in TIPOS_PERMITIDOS:
+                self.mensaje = f"Error: Tipo de archivo '{extension}' no soportado. Permitidos: {', '.join(TIPOS_PERMITIDOS)}"
+                return
+
             data = await file.read()
             save_path = UPLOAD_FOLDER / file.name
             save_path.write_bytes(data)
