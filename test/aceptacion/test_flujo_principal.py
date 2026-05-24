@@ -44,7 +44,7 @@ def test_usuario_selecciona_materia_y_ve_materiales():
         ("Apuntes", "2025-I", "Matutino", "PDF", "http://drive.google.com/link2", "1268")
     ]
 
-    with patch("Curso.DB.MateriaState.buscar_materiales_por_materia") as mock_buscar:
+    with patch("Curso.DB.DBRepositorio.buscar_materiales_por_materia") as mock_buscar:
         mock_buscar.return_value = materiales_mock
 
         from Curso.DB.MateriaState import MateriaState
@@ -62,7 +62,7 @@ def test_usuario_puede_abrir_enlace_del_material():
         ("Actividades", "2025-I", "Vespertino", "PDF", "https://drive.google.com/file/d/123", "1268")
     ]
 
-    with patch("Curso.DB.MateriaState.buscar_materiales_por_materia") as mock_buscar:
+    with patch("Curso.DB.DBRepositorio.buscar_materiales_por_materia") as mock_buscar:
         mock_buscar.return_value = materiales_mock
 
         from Curso.DB.MateriaState import MateriaState
