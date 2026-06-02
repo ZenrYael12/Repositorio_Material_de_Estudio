@@ -60,16 +60,16 @@ class AccesoUsuarioState(rx.State):
             return rx.redirect("/areaAccederUsuario")
 
         if not clave_materia:
-            self.mensaje = "✗ Error: No se recibió la clave"
+            self.mensaje = "Error: No se recibió la clave"
             print(f"DEBUG: Evento completo: {event}")
             return
 
         if agregar_favorito(self.clave_usuario, clave_materia):
-            self.mensaje = "✓ Añadido a favoritos"
+            self.mensaje = "Añadido a favoritos"
             self.materias_favoritas[clave_materia] = True
             self.cargar_favoritos()
         else:
-            self.mensaje = "✗ Ya está en favoritos"
+            self.mensaje = "Ya está en favoritos"
 
     def agregar_a_favoritos_valor(self, clave_materia: str):
         """Agrega un material a favoritos - recibe valor directo"""
@@ -82,15 +82,15 @@ class AccesoUsuarioState(rx.State):
             return
 
         if not clave_materia:
-            self.mensaje = "✗ Error: Sin clave"
+            self.mensaje = "Error: Sin clave"
             return
 
         if agregar_favorito(self.clave_usuario, clave_materia):
-            self.mensaje = "✓ Añadido a favoritos"
+            self.mensaje = "Añadido a favoritos"
             self.materias_favoritas[clave_materia] = True
             self.cargar_favoritos()
         else:
-            self.mensaje = "✗ Ya está en favoritos"
+            self.mensaje = "Ya está en favoritos"
 
     def eliminar_de_favoritos_valor(self, clave_materia: str):
         """Versión que recibe el valor directamente"""
@@ -106,18 +106,18 @@ class AccesoUsuarioState(rx.State):
 
         # Verificar que clave_materia no sea None o vacío
         if not clave_materia or clave_materia == "None":
-            self.mensaje = "✗ Error: Clave de materia inválida"
+            self.mensaje = "Error: Clave de materia inválida"
             print(f"DEBUG: clave_materia es inválida: {clave_materia}")
             return
 
         if eliminar_favorito(self.clave_usuario, clave_materia):
-            self.mensaje = "✓ Eliminado de favoritos"
+            self.mensaje = "Eliminado de favoritos"
             if clave_materia in self.materias_favoritas:
                 del self.materias_favoritas[clave_materia]
             self.cargar_favoritos()
             return rx.redirect("/vistaFavoritos")
         else:
-            self.mensaje = "✗ Error al eliminar"
+            self.mensaje = "Error al eliminar"
 
     # Puedes quitar esta función si no la usas
     def es_favorito(self, clave_materia: str) -> bool:
