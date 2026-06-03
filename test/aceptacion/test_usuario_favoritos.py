@@ -23,4 +23,4 @@ def test_usuario_logueado_puede_añadir_a_favoritos():
         state.agregar_a_favoritos_valor("1268")
 
         mock_agregar.assert_called_once_with("USUARIO123", "1268")
-        assert state.mensaje == "✓ Añadido a favoritos"
+        assert state.mensaje == "Añadido a favoritos"
