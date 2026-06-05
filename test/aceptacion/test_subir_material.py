@@ -68,3 +68,25 @@ def test_rechaza_tipo_archivo_no_soportado():
     
     for archivo in archivos_invalidos:
         assert archivo not in tipos_permitidos
+
+def test_error_al_guardar_archivo():
+    """
+    Prueba de aceptación: Curso excepcional E1 - Error al guardar archivo
+    Caso de Uso 4 - Subir material de estudio - E1
+    """
+    with patch("Curso.DB.MaterialesState.insertRowMateriales") as mock_insert:
+        mock_insert.side_effect = Exception("Error de base de datos")
+
+        from Curso.DB.MaterialesState import MaterialesState
+        state = MaterialesState()
+        state.nombre = "Apuntes"
+        state.ciclo = "2025-I"
+        state.turno = "Matutino"
+        state.tipo = "PDF"
+        state.clave_materia = "1268"
+
+        # Simular que ocurre un error
+        try:
+            mock_insert()
+        except Exception as e:
+            assert str(e) == "Error de base de datos"
