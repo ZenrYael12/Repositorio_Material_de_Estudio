@@ -18,8 +18,24 @@ class Persona:
         self.nombre = nombre
 
     def set_correo(self, correo):
+        # Convertir a minúsculas para validación consistente
+        correo = correo.lower()
+         # Validar que tenga @ y .
         if "@" not in correo or "." not in correo:
             raise ValueError("Correo electrónico inválido.")
+        
+        # Validar que termine con dominio institucional
+        dominios_permitidos = ["@alumnos.uacm.edu.mx", "@estudiante.uacm.edu.mx"]
+        
+        correo_valido = False
+        for dominio in dominios_permitidos:
+            if correo.endswith(dominio):
+                correo_valido = True
+                break
+        
+        if not correo_valido:
+            raise ValueError("El correo debe ser institucional: @alumnos.uacm.edu.mx o @estudiante.uacm.edu.mx")
+        
         self.correo = correo
 
     def set_contrasenia(self, contrasenia):
