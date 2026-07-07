@@ -1,8 +1,8 @@
 import sqlite3 as sql
+import os
 
-
-
-DB_PATH = "C:/Users/yaelr/OneDrive/Documentos/Proyectos/RepositorioMaterialEstudio/Curso/DB/repositorio.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "repositorio.db")
 
 def createDB():
     conn = sql.connect(DB_PATH)

@@ -1,4 +1,5 @@
 import sqlite3 as sql
+import os
 DB_PATH = "C:/Users/yaelr/OneDrive/Documentos/Proyectos/RepositorioMaterialEstudio/Curso/DB/repositorio.db"
 
 class AccesoAdministrador:

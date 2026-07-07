@@ -1,8 +1,12 @@
 import sqlite3 as sql
 from Curso.DB.Academia import Academia
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "repositorio.db")
 
 def cargar_academias_desde_db():
-    conn = sql.connect("repositorio.db")
+    conn = sql.connect(DB_PATH)
     cursor = conn.cursor()
 
     # Leer academias

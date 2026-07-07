@@ -1,7 +1,9 @@
 import sqlite3 as sql
+import os
 from Curso.DB.Usuario import Usuario
 
-DB_PATH = "C:/Users/yaelr/OneDrive/Documentos/Proyectos/RepositorioMaterialEstudio/Curso/DB/repositorio.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "repositorio.db")
 
 class RegistroUsuario:
     def __init__(self, db_path=DB_PATH):
