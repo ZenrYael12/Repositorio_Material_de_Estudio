@@ -190,7 +190,7 @@ test/
 
 ### Accept and delete Materials (Only Admins)
 
-![Accept and delete Materials](images/AcceptAndDelete.png)
+![Accept and delete Materials](images/AcceptandDelete.png)
 
 ### Upload
 
